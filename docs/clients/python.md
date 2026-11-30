@@ -62,7 +62,7 @@ class Client(
 | `ca_path`    | `str\|None` | Optional path to a PEM-encoded root/CA certificate for TLS connections (useful for self-signed servers).                                            |
 | `tls_domain` | `str\|None` | Optional override of the domain name used for TLS certificate verification and SNI.                                                                 |
 | `api_key`    | `str\|None` | Optional API key used for authenticating with the server.                                                                                           |
-| `batch_size` | `int\|None` | Optional hint for how many events to buffer per batch when reading. The server may cap this; a sensible default is used if unset..                  |
+| `batch_size` | `int\|None` | Optional hint for how many events to buffer per batch when reading. The server may cap this; a sensible default is used if unset.                   |
 
 ### Connection Examples
 
@@ -232,12 +232,12 @@ materialized views in CQRS. An optional [`Query`](#query) can be provided to sel
 
 ### Parameters
 
-| Name        | Type                     | Description                                                                                                                                                 |
-|-------------|--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `query`     | [`Query`](#query)`\|None` | Optional structured query to filter events (by tags, event types, etc).                                                                                     |
-| `start`     | `int\|None`              | Read events *from* this sequence number. Only events with positions greater than or equal will be returned (or less than or equal if `backwards` is `True`. |
-| `backwards` | `bool`                   | If `True` events will be read backwards, either from the given position or from the last recorded event.                                                    |
-| `limit`     | `int\|None`              | Optional cap on the number of events to retrieve.                                                                                                           |
+| Name        | Type                      | Description                                                                                                                                                  |
+|-------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `query`     | [`Query`](#query)`\|None` | Optional structured query to filter events (by tags, event types, etc).                                                                                      |
+| `start`     | `int\|None`               | Read events *from* this sequence number. Only events with positions greater than or equal will be returned (or less than or equal if `backwards` is `True`). |
+| `backwards` | `bool`                    | If `True` events will be read backwards, either from the given position or from the last recorded event.                                                     |
+| `limit`     | `int\|None`               | Optional cap on the number of events to retrieve.                                                                                                            |
 
 
 ### Return Value
@@ -337,7 +337,7 @@ of the last recorded event when subscribing only to new events.
 
 ### Return Value
 
-Returns the position (`u64`) of the last recorded event in the event store, or `None` if no events have been recorded yet.
+Returns the position (`int`) of the last recorded event in the event store, or `None` if no events have been recorded yet.
 
 
 ## Getting Tracking Info
@@ -596,7 +596,7 @@ The Python client raises Python exceptions on error:
 - Transport/connection errors: `TransportError`
 - Authentication failures: `AuthenticationError`
 - Invalid argument errors: `ValueError`
-- Other internal errors: `RuntimeError` or `OSError`
+- Other errors: `RuntimeError`, `OSError`, `CorruptionError`
 
 Your application should catch these as appropriate.
 
