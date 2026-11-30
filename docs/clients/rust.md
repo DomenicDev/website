@@ -592,18 +592,19 @@ Both structs provide the following methods:
 
 The `DcbError` enum represents all errors that can occur in UmaDB.
 
-| Variant                        | Description                                         |
-|--------------------------------|-----------------------------------------------------|
-| `TransportError(message)`      | Client-server connection failed.                    |
-| `AuthenticationError(message)` | Client-server authentication failed.                |
-| `IntegrityError(message)`      | Append condition failed or data integrity violated. |
-| `InvalidArgument(message)`     | Invalid argument errors.                            |
-| `Corruption(message)`          | Corruption detected in stored data.                 |
-| `SerializationError(message)`  | Failure to serialize data to bytes.                 |
-| `InternalError(message)`       | Unexpected internal server error.                   |
-| `CancelledByUser()`            | Operation or stream was cancelled by the user.      |
-| `Timeout()`                    | Operation timed out.                                |
-| `Io(error)`                    | Other errors.                                       |
+| Variant                        | Description                                                                      |
+|--------------------------------|----------------------------------------------------------------------------------|
+| `TransportError(message)`      | Client-server connection failed.                                                 |
+| `AuthenticationError(message)` | Client-server authentication failed.                                             |
+| `IntegrityError(message)`      | Append condition failed or data integrity violated.                              |
+| `InvalidArgument(message)`     | Invalid argument errors.                                                         |
+| `Corruption(message)`          | Corruption detected in stored data.                                              |
+| `SerializationError(message)`  | Failure to serialize data to bytes.                                              |
+| `InternalError(message)`       | Unexpected internal server error.                                                |
+| `CancelledByServer(message)`   | Operation or stream was cancelled by the server, for exampel when shutting down. |
+| `CancelledByUser()`            | Operation or stream was cancelled by the user.                                   |
+| `Timeout()`                    | Operation timed out.                                                             |
+| `Io(error)`                    | Other errors.                                                                    |
 
 
 ## Result

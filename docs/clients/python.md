@@ -589,10 +589,12 @@ A `HealthWatch` iterator provides a stream of [`ServingStatus`](#serving-status)
 
 The Python client raises Python exceptions on error:
 
+- Server start failure: `ServerStartError`
 - Integrity/condition failure: `IntegrityError`
+- Streaming response cancelled by server: `CancelledByServerError`
+- Streaming response cancelled by client: `CancelledByUserError`
 - Transport/connection errors: `TransportError`
 - Authentication failures: `AuthenticationError`
-- Cancellation: `CancelledByUserError`
 - Invalid argument errors: `ValueError`
 - Other internal errors: `RuntimeError` or `OSError`
 
