@@ -247,8 +247,8 @@ The `read()` method returns recorded events from an UmaDB server.
 fn read(
     &self,
     query: Option<DcbQuery>,
-    start: Option<u64>,
     backwards: bool,
+    after: Option<u64>,
     limit: Option<u32>,
 ) -> DcbResult<Box<dyn DcbReadResponseSync + Send + 'static>>
 ```
@@ -257,8 +257,8 @@ fn read(
 async fn read(
     &self,
     query: Option<DcbQuery>,
-    start: Option<u64>,
     backwards: bool,
+    after: Option<u64>,
     limit: Option<u32>,
 ) -> DcbResult<Box<dyn DcbReadResponseAsync + Send + 'static>>
 ```
@@ -269,12 +269,12 @@ materialized views in CQRS. An optional [`DcbQuery`](#query) can be provided to 
 
 ### Parameters
 
-| Name        | Type                            | Description                                                                                                                                                                   |
-|-------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `query`     | `Option<`[`DcbQuery`](#query)`>` | Optional structured query to filter events (by tags, event types, etc).                                                                                                       |
-| `start`     | `Option<u64>`                   | Read events *from* this sequence number. Only events with positions greater than or equal will be returned (or less than or equal if `backwards` is `true`.                   |
-| `backwards` | `bool`                          | If `true` events will be read backwards, either from the given position or from the last recorded event.                                                                      |
-| `limit`     | `Option<u32>`                   | Optional cap on the number of events to retrieve.                                                                                                                             |
+| Name        | Type                             | Description                                                                 |
+|-------------|----------------------------------|-----------------------------------------------------------------------------|
+| `query`     | `Option<`[`DcbQuery`](#query)`>` | Optional structured query to filter events (by tags, event types, etc).     |
+| `backwards` | `bool`                           | If `true` events will be read backwards.                                    |
+| `after`     | `Option<u64>`                    | Read events after this sequence number, or before if `backwards` is `true`. |
+| `limit`     | `Option<u32>`                    | Optional cap on the number of events to retrieve.                           |
 
 
 ### Return Value
@@ -658,7 +658,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     // Read events for a decision model
-    let mut read_response = client.read(Some(cb.clone()), None, false, None)?;
+    let mut read_response = client.read(Some(cb.clone()), false, None, None)?;
 
     // Build decision model
     while let Some(result) = read_response.next() {
@@ -841,7 +841,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     // Read events for a decision model
-    let mut read_response = client.read(Some(cb.clone()), None, false, None).await?;
+    let mut read_response = client.read(Some(cb.clone()), false, None, None).await?;
 
     // Build decision model
     while let Some(result) = read_response.next().await {

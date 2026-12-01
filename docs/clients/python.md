@@ -220,8 +220,8 @@ The `Client.read()` method returns recorded events from an UmaDB server.
 ```python
 def read(
     query: Query | None = None,
-    start: int | None = None,
     backwards: bool = False,
+    after: int | None = None,
     limit: int | None = None,
 ) -> ReadResponse:
     ...
@@ -232,12 +232,12 @@ materialized views in CQRS. An optional [`Query`](#query) can be provided to sel
 
 ### Parameters
 
-| Name        | Type                      | Description                                                                                                                                                  |
-|-------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `query`     | [`Query`](#query)`\|None` | Optional structured query to filter events (by tags, event types, etc).                                                                                      |
-| `start`     | `int\|None`               | Read events *from* this sequence number. Only events with positions greater than or equal will be returned (or less than or equal if `backwards` is `True`). |
-| `backwards` | `bool`                    | If `True` events will be read backwards, either from the given position or from the last recorded event.                                                     |
-| `limit`     | `int\|None`               | Optional cap on the number of events to retrieve.                                                                                                            |
+| Name        | Type                      | Description                                                                 |
+|-------------|---------------------------|-----------------------------------------------------------------------------|
+| `query`     | [`Query`](#query)`\|None` | Optional structured query to filter events (by tags, event types, etc).     |
+| `backwards` | `bool`                    | If `True` events will be read backwards.                                    |
+| `after`     | `int\|None`               | Read events after this sequence number, or before if `backwards` is `True`. |
+| `limit`     | `int\|None`               | Optional cap on the number of events to retrieve.                           |
 
 
 ### Return Value
@@ -776,7 +776,7 @@ except umadb.IntegrityError as e:
     print("Conflicting event was rejected:", e)
     
 # Show sequenced event has the given tracking information
-for sequenced in client.read(start=commit_position1):
+for sequenced in client.read(after=last_known):
     assert sequenced.tracking_info == tracking_info 
 ```
 
