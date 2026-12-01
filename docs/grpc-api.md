@@ -143,7 +143,7 @@ The server returns a `HeadResponse` message in response to each [`HeadRequest`](
 |------------|----------------------------|-------------------------------------------------------------------|
 | `position` | **optional**&nbsp;`uint64` | The latest known event position, or `None` if the store is empty. |
 
-The `position` field contains the sequence position of the last recorded event in the store, or `None` if the store is empty.
+The `position` field contains the sequence number of the last recorded event in the store, or `None` if the store is empty.
 
 
 ## Tracking Request

@@ -244,14 +244,16 @@ materialized views in CQRS. An optional [`Query`](#query) can be provided to sel
 
 ### Return Value
 
-Returns an iterable "read response" from which [`SequencedEvent`](#sequenced-event) instances can be obtained.  The "last known" sequence number can be obtained from the `head()` method on the response object.
+Returns an iterable "read response" from which [`SequencedEvent`](#sequenced-event) instances can be obtained.
 
-if `limit` was a `int`, the value returned by the response's `head()` method will be the sequence position
-of the last event received from the server.
+The response's `head()` method will return a sequence number that is "safe" for use as an `after` value in append
+conditions, according to these rules:
 
-Otherwise, the value returned by the response's `head()` method will be the position of the last recorded
-event in the database when the reader transaction started.
-
+* Read everything: `head()` returns the position of the last recorded event in the database.
+* Read forwards using an `after` value: `head()` returns `None`.
+* Read forwards with a `limit`: `head()` returns the position of the last recorded event received from the server.
+* Read backwards with a `limit`: `head()` returns `None`.
+* Read backwards using an `after` value: `head()` returns the position before the given value.
 
 ### Example
 
